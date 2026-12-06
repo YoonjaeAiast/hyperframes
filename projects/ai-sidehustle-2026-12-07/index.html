@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$62,809"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"월 반복매출 · 약 8,297만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$27,244"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"월 반복매출 · 약 3,599만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$5,907"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 매출 · 약 780만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>AI에게 일을 맡긴 1인 회사 3건 · 2026-12-07</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #04070a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #081014;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #f2f7f8;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(760px 760px at 14% 8%, rgba(110, 243, 197, 0.20), transparent 70%),
+          radial-gradient(820px 820px at 88% 88%, rgba(122, 176, 255, 0.18), transparent 72%),
+          linear-gradient(180deg, #081014 0%, #070d11 52%, #04070a 100%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 6px 100%;
+        opacity: 0.45;
+      }
+
+      .rule {
+        position: absolute;
+        left: 120px;
+        top: 232px;
+        width: 108px;
+        height: 8px;
+        border-radius: 4px;
+        background: #6ef3c5;
+        z-index: 30;
+      }
+
+      .progress {
+        position: absolute;
+        left: 120px;
+        bottom: 240px;
+        width: 768px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #6ef3c5;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 120px;
+        top: 288px;
+        width: 768px;
+        height: 960px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .label {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #6ef3c5;
+        margin: 0 0 28px 0;
+      }
+
+      .title {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .stat {
+        font-size: 138px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        color: #6ef3c5;
+        margin: 44px 0 0 0;
+      }
+
+      .stat-note {
+        font-size: 38px;
+        font-weight: 700;
+        color: #dfe9ec;
+        margin: 18px 0 0 0;
+      }
+
+      .sub {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #a7b6bd;
+        margin: 40px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .hook {
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .accent {
+        color: #6ef3c5;
+      }
+
+      .warn {
+        color: #ffba7a;
+      }
+
+      .closing {
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 120px;
+        top: 1128px;
+        width: 768px;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.6;
+        color: #6d7c85;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="grain"></div>
+      <div class="rule"></div>
+
+      <!-- S1 · 훅 (0 - 3.4) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">2026.12.07 · AI 자동화 부업</p>
+          <h1 class="hook el2">혼자서 AI에게<br />일을 맡기면<br /><span class="accent">월 780만 원부터</span></h1>
+          <p class="sub el3">8,297만 원까지 버는 회사 3곳.<br />결제 기록으로 확인했습니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · Gomotion AI (3.4 - 9.5) -->
+      <div class="clip scene" id="s2" data-start="3.4" data-duration="6.1" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 1 · 영상 제작 자동화</p>
+          <h2 class="title el2">대본 하나로<br />60분 다큐가 나온다</h2>
+          <p class="stat el3" data-var-text="caseOneStat">$62,809</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">월 반복매출 · 약 8,297만 원</p>
+          <p class="sub el5">구독 1,311곳 · 30일 결제 $82,706<br />창업 5개월, 다만 최근 한 달 15% 감소</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · Pushouse (9.5 - 15.6) -->
+      <div class="clip scene" id="s3" data-start="9.5" data-duration="6.1" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 2 · 쇼핑몰 응대 자동화</p>
+          <h2 class="title el2">장바구니 이탈을<br />메시지가 잡는다</h2>
+          <p class="stat el3" data-var-text="caseTwoStat">$27,244</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">월 반복매출 · 약 3,599만 원</p>
+          <p class="sub el5">구독 277곳 · 30일 $44,672(5,901만 원)<br />WhatsApp 주문·문의·쿠폰 자동 발송</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · Enquiry Genie (15.6 - 21.7) -->
+      <div class="clip scene" id="s4" data-start="15.6" data-duration="6.1" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 3 · 숙소 문의 자동 답장</p>
+          <h2 class="title el2">에어비앤비 답장,<br />AI가 바로 보낸다</h2>
+          <p class="stat el3" data-var-text="caseThreeStat">$5,907</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 매출 · 약 780만 원</p>
+          <p class="sub el5">월 £29 · 숙소 5곳까지<br />11월 $3,376에서 한 달 만에 두 배</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.7 - 26.4) -->
+      <div class="clip scene" id="s5" data-start="21.7" data-duration="4.7" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">한 업종만 골라<br />답장을 자동화</h2>
+          <p class="sub el3">숙소·미용실·치과 문의에 AI 초안.<br />월 3~5만 원 구독, 5곳이면 시작.<br />쓰던 AI로 오늘 첫 견적을 냅니다.</p>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.4 - 30) -->
+      <div class="clip scene" id="s6" data-start="26.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">결국 판 건<br />AI가 아니라<br /><span class="accent">반복되는 문의</span></h2>
+          <p class="sub el3">도구는 빌리고, 답장은 대신 써준다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/06 Stripe 검증<br />매출≠이익 · 원화 1,321.0원/$ (12/04 매매기준율)</p>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 44 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+            start + 0.12 + i * 0.14,
+          );
+        });
+
+        if (!isLast) {
+          tl.to(
+            items,
+            { opacity: 0, y: -28, duration: 0.4, ease: "power2.in", stagger: 0.03 },
+            end - 0.55,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
