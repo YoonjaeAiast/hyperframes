@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$29,108"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"최근 30일 결제 · 약 3,828만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$12,000"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"월 총매출 · 약 1,578만 원(신고)"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$4,863"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 결제 · 약 640만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>혼자 만든 AI로 한 달 3,828만 원 · 2026-12-09</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #04070a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #081014;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #f2f7f8;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(760px 760px at 16% 10%, rgba(255, 214, 120, 0.16), transparent 70%),
+          radial-gradient(820px 820px at 86% 86%, rgba(110, 243, 197, 0.16), transparent 72%),
+          linear-gradient(180deg, #0a1012 0%, #070d11 52%, #04070a 100%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 6px 100%;
+        opacity: 0.45;
+      }
+
+      .rule {
+        position: absolute;
+        left: 120px;
+        top: 232px;
+        width: 108px;
+        height: 8px;
+        border-radius: 4px;
+        background: #ffd678;
+        z-index: 30;
+      }
+
+      .progress {
+        position: absolute;
+        left: 120px;
+        bottom: 240px;
+        width: 768px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #ffd678;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 120px;
+        top: 288px;
+        width: 768px;
+        height: 960px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .label {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #ffd678;
+        margin: 0 0 28px 0;
+      }
+
+      .title {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .stat {
+        font-size: 138px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        color: #6ef3c5;
+        margin: 44px 0 0 0;
+      }
+
+      .stat-note {
+        font-size: 38px;
+        font-weight: 700;
+        color: #dfe9ec;
+        margin: 18px 0 0 0;
+      }
+
+      .sub {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #a7b6bd;
+        margin: 40px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .hook {
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .accent {
+        color: #6ef3c5;
+      }
+
+      .closing {
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 120px;
+        top: 1128px;
+        width: 768px;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.6;
+        color: #6d7c85;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="grain"></div>
+      <div class="rule"></div>
+
+      <!-- S1 · 훅 (0 - 3.6) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">2026.12.09 · AI 자동화 부업</p>
+          <h1 class="hook el2">혼자 만든 AI,<br />한 달에<br /><span class="accent">3,828만 원</span></h1>
+          <p class="sub el3">결제 기록으로 확인한 1인 AI 도구 3곳.<br />코드는 AI가 썼습니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · GETebook.ai (3.6 - 9.6) -->
+      <div class="clip scene" id="s2" data-start="3.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 1 · 전자책 만드는 AI</p>
+          <h2 class="title el2">아이디어 한 줄이<br />책 한 권으로</h2>
+          <p class="stat el3" data-var-text="caseOneStat">$29,108</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">최근 30일 결제 · 약 3,828만 원</p>
+          <p class="sub el5">MRR $13,404(1,763만 원) · 구독 280곳<br />루마니아 1인 · 누적 2억 5,281만 원</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · The Marketing Vault (9.6 - 15.6) -->
+      <div class="clip scene" id="s3" data-start="9.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 2 · 대행 노하우를 앱으로</p>
+          <h2 class="title el2">10년 노하우를<br />앱으로 옮겼다</h2>
+          <p class="stat el3" data-var-text="caseTwoStat">$12,000</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">월 총매출 · 약 1,578만 원(신고)</p>
+          <p class="sub el5">첫 버전 1개월 · 비용 $750<br />앱서모 3개월에 결제 리뷰 30개</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · ColorCraft (15.6 - 21.6) -->
+      <div class="clip scene" id="s4" data-start="15.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 3 · 색칠공부 만드는 AI</p>
+          <h2 class="title el2">한 줄로<br />KDP 책을 찍는다</h2>
+          <p class="stat el3" data-var-text="caseThreeStat">$4,863</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 결제 · 약 640만 원</p>
+          <p class="sub el5">구독 222곳 · MRR $4,743(624만 원)<br />10번 넘게 써 본 사람만 14.5% 결제</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.6 - 26.4) -->
+      <div class="clip scene" id="s5" data-start="21.6" data-duration="4.8" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">도구 말고<br />결과물을 판다</h2>
+          <p class="sub el3">AI로 색칠공부·전자책 1개 만들기.<br />크몽·KDP에 광고비 0원으로 올리기.<br />첫 목표는 첫 결제 1건.</p>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.4 - 30) -->
+      <div class="clip scene" id="s6" data-start="26.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">돈이 된 건<br />AI가 아니라<br /><span class="accent">완성된 파일</span></h2>
+          <p class="sub el3">사람들이 사는 건 결과물이다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/08 Stripe 검증 · 인디해커스 12/03 인터뷰<br />매출≠이익 · 원화 1,315.20원/$ (12/08 매매기준율)</p>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 44 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+            start + 0.12 + i * 0.14,
+          );
+        });
+
+        if (!isLast) {
+          tl.to(
+            items,
+            { opacity: 0, y: -28, duration: 0.4, ease: "power2.in", stagger: 0.03 },
+            end - 0.55,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
