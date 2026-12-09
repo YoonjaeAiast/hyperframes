@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$32,474"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"최근 30일 결제 · 약 4,276만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$17,214"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"최근 30일 결제 · 약 2,267만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$2,763"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 결제 · 약 364만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>AI가 잘라 올린 영상으로 한 달 4,276만 원 · 2026-12-10</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #070508;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d0a12;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #f4f1f8;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(780px 780px at 82% 8%, rgba(255, 122, 162, 0.18), transparent 70%),
+          radial-gradient(820px 820px at 12% 88%, rgba(122, 202, 255, 0.16), transparent 72%),
+          linear-gradient(180deg, #120d16 0%, #0a0810 54%, #070508 100%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 6px 100%;
+        opacity: 0.4;
+      }
+
+      .rule {
+        position: absolute;
+        left: 120px;
+        top: 232px;
+        width: 108px;
+        height: 8px;
+        border-radius: 4px;
+        background: #ff7aa2;
+        z-index: 30;
+      }
+
+      .progress {
+        position: absolute;
+        left: 120px;
+        bottom: 240px;
+        width: 768px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #ff7aa2;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 120px;
+        top: 288px;
+        width: 768px;
+        height: 960px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .label {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #ff7aa2;
+        margin: 0 0 28px 0;
+      }
+
+      .title {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .stat {
+        font-size: 130px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        color: #7acaff;
+        margin: 44px 0 0 0;
+      }
+
+      .stat-note {
+        font-size: 38px;
+        font-weight: 700;
+        color: #e2dcea;
+        margin: 18px 0 0 0;
+      }
+
+      .sub {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #a89fb4;
+        margin: 40px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .hook {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .accent {
+        color: #7acaff;
+      }
+
+      .closing {
+        font-size: 78px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 120px;
+        top: 1128px;
+        width: 768px;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.6;
+        color: #71687d;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="grain"></div>
+      <div class="rule"></div>
+
+      <!-- S1 · 훅 (0 - 3.6) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">2026.12.10 · AI 자동화 부업</p>
+          <h1 class="hook el2">AI가 잘라 올린<br />영상 하나로<br /><span class="accent">4,276만 원</span></h1>
+          <p class="sub el3">결제 기록으로 확인한 1인 AI 서비스 3곳.<br />오늘 셋 다 숫자가 갱신됐습니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · EasySlice AI (3.6 - 9.6) -->
+      <div class="clip scene" id="s2" data-start="3.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 1 · 자동 클립 · 미국</p>
+          <h2 class="title el2">유튜브 영상 하나가<br />숏폼 여러 개로</h2>
+          <p class="stat el3" data-var-text="caseOneStat">$32,474</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">최근 30일 결제 · 약 4,276만 원</p>
+          <p class="sub el5">MRR $12,814(1,687만 원) · 구독 372<br />누적 $157,102(2억 687만 원)<br />1인 · 2025년 9월 시작</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · TonePerfect (9.6 - 15.6) -->
+      <div class="clip scene" id="s3" data-start="9.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 2 · 발음 교정 앱 · 2026년 2월 시작</p>
+          <h2 class="title el2">8개 언어 발음에<br />점수를 매긴다</h2>
+          <p class="stat el3" data-var-text="caseTwoStat">$17,214</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">최근 30일 결제 · 약 2,267만 원</p>
+          <p class="sub el5">MRR $5,225(688만 원) · 구독 577<br />사용자 7만 · 창업자 비공개<br />1인 개발·부트스트랩</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · Krumzi (15.6 - 21.6) -->
+      <div class="clip scene" id="s4" data-start="15.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 3 · AI 디자인 · 3년 6개월</p>
+          <h2 class="title el2">테스트 14,000개를<br />혼자 다 썼다</h2>
+          <p class="stat el3" data-var-text="caseThreeStat">$2,763</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 결제 · 약 364만 원</p>
+          <p class="sub el5">MRR $2,340 · 구독 79<br />신규 결제는 월 20건에서 정체<br />제품은 완성, 관객이 없어 매각 등록</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.6 - 26.4) -->
+      <div class="clip scene" id="s5" data-start="21.6" data-duration="4.8" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">만든 쇼츠에<br />자동 컷만 붙인다</h2>
+          <p class="sub el3">롱폼 1개를 클립 5개로 잘라 올리기.<br />결과물이 쌓이면 '쇼츠 클립 대행'으로 판다.<br />EasySlice가 돈 번 지점이 딱 이 자동화 하나다.</p>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.4 - 30) -->
+      <div class="clip scene" id="s6" data-start="26.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">돈이 된 건<br />편집 실력이 아니라<br /><span class="accent">자동화한 손</span></h2>
+          <p class="sub el3">사람이 손대는 횟수를 줄인 만큼 값이 붙는다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/09 갱신 · EasySlice 17:15(Whop 검증) · TonePerfect 19:27(RevenueCat) · Krumzi 18:58(Polar)<br />매출≠이익 · 원화 1,316.80원/$ (12/09 매매기준율)</p>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 44 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+            start + 0.12 + i * 0.14,
+          );
+        });
+
+        if (!isLast) {
+          tl.to(
+            items,
+            { opacity: 0, y: -28, duration: 0.4, ease: "power2.in", stagger: 0.03 },
+            end - 0.55,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
