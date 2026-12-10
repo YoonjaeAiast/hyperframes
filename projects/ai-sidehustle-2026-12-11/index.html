@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$57,666"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"최근 30일 결제 · 약 7,612만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$75.7K"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"Stripe 최근 30일 · 약 9,992만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$19,541"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 결제 · 약 2,579만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>스텐실 한 장 30초로 줄여 한 달 7,612만 원 · 2026-12-11</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ece3d4;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f4ede2;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #191410;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(700px 700px at 88% 4%, rgba(200, 69, 29, 0.12), transparent 70%),
+          radial-gradient(760px 760px at 6% 96%, rgba(18, 86, 79, 0.12), transparent 72%),
+          linear-gradient(180deg, #f7f1e7 0%, #f2e9db 58%, #ece2d2 100%);
+      }
+
+      /* 장부(ledger) 느낌의 가로줄 */
+      .rules {
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          0deg,
+          rgba(25, 20, 16, 0.055) 0px,
+          rgba(25, 20, 16, 0.055) 1px,
+          transparent 1px,
+          transparent 84px
+        );
+        opacity: 0.75;
+      }
+
+      .frame {
+        position: absolute;
+        left: 56px;
+        top: 72px;
+        width: 968px;
+        height: 1776px;
+        border: 2px solid rgba(25, 20, 16, 0.14);
+        border-radius: 4px;
+      }
+
+      .masthead {
+        position: absolute;
+        left: 120px;
+        top: 138px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #7b6d5f;
+      }
+
+      .issue {
+        position: absolute;
+        right: 120px;
+        top: 138px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #c8451d;
+      }
+
+      .progress {
+        position: absolute;
+        left: 120px;
+        bottom: 240px;
+        width: 768px;
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(25, 20, 16, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #c8451d;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 120px;
+        top: 288px;
+        width: 768px;
+        height: 960px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .label {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #12564f;
+        margin: 0 0 30px 0;
+      }
+
+      .title {
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .stat-rule {
+        width: 72px;
+        height: 7px;
+        border-radius: 4px;
+        background: #c8451d;
+        margin: 46px 0 26px 0;
+      }
+
+      .stat {
+        font-size: 126px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        color: #c8451d;
+        margin: 0;
+      }
+
+      .stat-note {
+        font-size: 38px;
+        font-weight: 700;
+        color: #2c241c;
+        margin: 20px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .sub {
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.55;
+        color: #6d6257;
+        margin: 42px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .sub-sm {
+        font-size: 34px;
+      }
+
+      .hook {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.03em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .accent {
+        color: #c8451d;
+      }
+
+      .teal {
+        color: #12564f;
+      }
+
+      .closing {
+        font-size: 78px;
+        font-weight: 900;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 120px;
+        top: 1054px;
+        width: 768px;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.62;
+        color: #857767;
+      }
+
+      .footnote {
+        position: absolute;
+        left: 120px;
+        bottom: 168px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #857767;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="rules"></div>
+      <div class="frame"></div>
+      <p class="masthead">AI 자동화 부업 · 2026.12.11</p>
+      <p class="issue">No.09</p>
+
+      <!-- S1 · 훅 (0 - 3.6) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">결제 기록으로 확인한 1인 서비스</p>
+          <h1 class="hook el2">스텐실 한 장<br />30초로 줄여<br /><span class="accent">한 달 7,612만 원</span></h1>
+          <p class="sub sub-sm el3">오늘 갱신된 매출 세 건.<br />셋 다 혼자 또는 몇 명이 만든 앱입니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · Stencil AI (3.6 - 9.6) -->
+      <div class="clip scene" id="s2" data-start="3.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 1 · 문신 스텐실 · 슬로베니아</p>
+          <h2 class="title el2">사진 한 장이<br />스텐실로 바뀐다</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseOneStat">$57,666</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">최근 30일 결제 · 약 7,612만 원</p>
+          <p class="sub sub-sm el5">MRR $48,697 · 구독 1,759<br />누적 $531,110 · 1인 · 2026년 1월 시작<br />결제 검증 RevenueCat API</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · Mirr (9.6 - 15.6) -->
+      <div class="clip scene" id="s3" data-start="9.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 2 · 콘텐츠 마케팅 · 한국</p>
+          <h2 class="title el2">내 마케팅을<br />AI가 대신한다</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseTwoStat">$75.7K</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">Stripe 최근 30일 · 약 9,992만 원</p>
+          <p class="sub sub-sm el5">Polar 별도 $1,754 → 합산 약 1억 222만 원<br />대전 1인 · 2025년 4월 시작<br />11월 매출 $57.4K에서 급증</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · Imposter AI (15.6 - 21.6) -->
+      <div class="clip scene" id="s4" data-start="15.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 3 · AI 파티게임 앱 · 미국</p>
+          <h2 class="title el2">속이고 맞히는<br />게임을 앱으로</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseThreeStat">$19,541</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 결제 · 약 2,579만 원</p>
+          <p class="sub sub-sm el5">MRR $20,392 · 구독 5,735<br />누적 $271,000 · 팀 2~5명<br />RevenueCat 검증 · 지금 매각 추진</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.6 - 26.4) -->
+      <div class="clip scene" id="s5" data-start="21.6" data-duration="4.8" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">한 직업의<br />한 단계만 자동화</h2>
+          <p class="sub sub-sm el3">타투사는 매일 스텐실을 손으로 땄습니다.<br />그 한 시간을 30초로 줄인 앱이 월 7,612만 원.<br />내 주변 직업의 반복 노동 한 단계를 찾으세요.</p>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.4 - 30) -->
+      <div class="clip scene" id="s6" data-start="26.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">돈이 된 건<br />아이디어가 아니라<br /><span class="accent">반복되던 손</span></h2>
+          <p class="sub sub-sm el3">누가 매일 손으로 하던 일이 곧 시장입니다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/10 갱신 · Stencil AI 18:17 · Imposter AI 22:22 (RevenueCat API)<br />Mirr · Indie Hackers 제품 페이지(Stripe 검증) + TrustMRR Polar<br />매출≠이익 · 원화 1,320.00원/$ (12/10 매매기준율)</p>
+      </div>
+
+      <p class="footnote">AI 자동화 부업 리포트 · 2026-12-11</p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 46 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+            start + 0.12 + i * 0.14,
+          );
+        });
+
+        // 큰 숫자는 조금 커지며 자리를 잡는다.
+        const stat = scene.querySelector(".stat");
+        if (stat) {
+          tl.fromTo(
+            stat,
+            { scale: 0.94, transformOrigin: "left center" },
+            { scale: 1, duration: 0.6, ease: "power2.out" },
+            start + 0.5,
+          );
+        }
+
+        if (!isLast) {
+          tl.to(
+            items,
+            { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 },
+            end - 0.58,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
