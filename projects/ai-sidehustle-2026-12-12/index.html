@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$46,169"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"최근 30일 결제 · 약 6,092만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$46,000"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"최근 30일 · 약 6,070만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$17,549"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 · 약 2,316만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>하루 30분 확인만 하고 한 달 6,092만 원 · 2026-12-12</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #dfe5ea;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #eef2f5;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #0f171d;
+      }
+
+      /* 청사진(blueprint) 바탕: 옅은 격자 + 코발트 빛 번짐 */
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(760px 640px at 92% 2%, rgba(36, 56, 224, 0.13), transparent 72%),
+          radial-gradient(680px 680px at 2% 98%, rgba(15, 111, 99, 0.1), transparent 74%),
+          linear-gradient(180deg, #f4f7f9 0%, #edf1f4 60%, #e6ebef 100%);
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(15, 23, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(15, 23, 29, 0.055) 1px, transparent 1px);
+        background-size: 48px 48px;
+        opacity: 0.9;
+      }
+
+      .frame {
+        position: absolute;
+        left: 56px;
+        top: 72px;
+        width: 968px;
+        height: 1776px;
+        border: 2px solid rgba(15, 23, 29, 0.14);
+        border-radius: 2px;
+      }
+
+      /* 모서리 표시 */
+      .corner {
+        position: absolute;
+        width: 34px;
+        height: 6px;
+        background: #2438e0;
+        opacity: 0.85;
+      }
+
+      .corner.tl {
+        left: 56px;
+        top: 72px;
+      }
+
+      .corner.tr {
+        right: 56px;
+        top: 72px;
+      }
+
+      .corner.bl {
+        left: 56px;
+        bottom: 72px;
+      }
+
+      .corner.br {
+        right: 56px;
+        bottom: 72px;
+      }
+
+      .masthead {
+        position: absolute;
+        left: 120px;
+        top: 138px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #5d6e79;
+      }
+
+      .issue {
+        position: absolute;
+        right: 120px;
+        top: 138px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #2438e0;
+      }
+
+      .progress {
+        position: absolute;
+        left: 120px;
+        bottom: 240px;
+        width: 768px;
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(15, 23, 29, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #2438e0;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 120px;
+        top: 288px;
+        width: 768px;
+        height: 960px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .label {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #0f6f63;
+        margin: 0 0 30px 0;
+      }
+
+      .title {
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .stat-rule {
+        width: 72px;
+        height: 7px;
+        border-radius: 4px;
+        background: #2438e0;
+        margin: 46px 0 26px 0;
+      }
+
+      .stat {
+        font-size: 126px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        color: #2438e0;
+        margin: 0;
+      }
+
+      .stat-note {
+        font-size: 38px;
+        font-weight: 700;
+        color: #22303a;
+        margin: 20px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .sub {
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.55;
+        color: #56656f;
+        margin: 42px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .sub-sm {
+        font-size: 34px;
+      }
+
+      .hook {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.03em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .accent {
+        color: #2438e0;
+      }
+
+      .teal {
+        color: #0f6f63;
+      }
+
+      .closing {
+        font-size: 78px;
+        font-weight: 900;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+        margin: 0;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 120px;
+        top: 1054px;
+        width: 768px;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.62;
+        color: #6d7d88;
+      }
+
+      .footnote {
+        position: absolute;
+        left: 120px;
+        bottom: 168px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #6d7d88;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="grid"></div>
+      <div class="frame"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <p class="masthead">AI 자동화 부업 · 2026.12.12</p>
+      <p class="issue">No.10</p>
+
+      <!-- S1 · 훅 (0 - 3.6) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">결제 기록으로 확인한 12월 12일</p>
+          <h1 class="hook el2">하루 30분<br />확인만 하고<br /><span class="accent">한 달 6,092만 원</span></h1>
+          <p class="sub sub-sm el3">영상은 AI가 만들고, 사람은 납품만 했습니다.<br />오늘 갱신된 매출 세 건, 전부 직원 없는 팀입니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · White Glove Content (3.6 - 9.6) -->
+      <div class="clip scene" id="s2" data-start="3.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 1 · 영상 납품 대행 · 미국</p>
+          <h2 class="title el2">AI가 만들고<br />사람이 납품한다</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseOneStat">$46,169</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">최근 30일 결제 · 약 6,092만 원</p>
+          <p class="sub sub-sm el5">MRR $45,407 · 구독 376 · 누적 $374,766<br />2026년 4월 시작 · 2~5명 · 부트스트랩<br />Stripe API 검증 · 12/11 17:25 갱신</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · Soundboost (9.6 - 15.6) -->
+      <div class="clip scene" id="s3" data-start="9.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 2 · 음악 AI 툴 · 튀르키예</p>
+          <h2 class="title el2">말로 시키는<br />마스터링 앱</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseTwoStat">$46,000</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">최근 30일 · 약 6,070만 원</p>
+          <p class="sub sub-sm el5">MRR 약 $38,000 · 유료 3,200명 · 사용자 25만<br />21개월 매출 0 → 최근 4개월 $165,000<br />무료 도구로 월 가입 3천 → 3만 명</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · PlugKit (15.6 - 21.6) -->
+      <div class="clip scene" id="s4" data-start="15.6" data-duration="6.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">사례 3 · AI 에이전트 SNS 운영</p>
+          <h2 class="title el2">챗GPT에게<br />SNS를 맡긴다</h2>
+          <div class="stat-rule el3"></div>
+          <p class="stat el3" data-var-text="caseThreeStat">$17,549</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 · 약 2,316만 원</p>
+          <p class="sub sub-sm el5">MRR $17,195 · 구독 327 · 누적 $26,664<br />2026년 8월 시작 · Whop API 검증 12/11 18:13<br />릴스 편집·예약 발행·DM 응대까지</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.6 - 26.4) -->
+      <div class="clip scene" id="s5" data-start="21.6" data-duration="4.8" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">내 채널 말고<br />남의 채널을 맡아라</h2>
+          <p class="sub sub-sm el3">쇼츠는 이미 만들어 봤습니다.<br />브랜드 채널 하나를 월 구독으로 맡으면<br />툴을 만드는 4~21개월을 건너뜁니다.</p>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.4 - 30) -->
+      <div class="clip scene" id="s6" data-start="26.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">팔린 건 실력이 아니라<br /><span class="accent">매달 나오는 납품</span></h2>
+          <p class="sub sub-sm el3">한 번 만들고 끝나면 부업이 되지 않습니다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/11 갱신 (Stripe·Whop API 검증)<br />화이트글러브 콘텐츠 17:25 · 플러그킷 18:13<br />사운드부스트 · Starter Story 12/09 인터뷰(대시보드 공개)<br />매출≠이익 · 원화 1,319.60원/$ (12/11 매매기준율)</p>
+      </div>
+
+      <p class="footnote">AI 자동화 부업 리포트 · 2026-12-12</p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 46 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+            start + 0.12 + i * 0.14,
+          );
+        });
+
+        // 큰 숫자는 조금 커지며 자리를 잡는다.
+        const stat = scene.querySelector(".stat");
+        if (stat) {
+          tl.fromTo(
+            stat,
+            { scale: 0.94, transformOrigin: "left center" },
+            { scale: 1, duration: 0.6, ease: "power2.out" },
+            start + 0.5,
+          );
+        }
+
+        if (!isLast) {
+          tl.to(
+            items,
+            { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 },
+            end - 0.58,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
