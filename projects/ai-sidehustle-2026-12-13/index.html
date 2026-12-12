@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 수치","default":"$21,692"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"최근 30일 결제 · 약 2,862만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 수치","default":"$16,526"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"최근 30일 결제 · 약 2,181만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 수치","default":"$3,781"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"최근 30일 결제 · 약 499만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>개발자 아닌 세 사람이 AI로 만든 툴 · 2026-12-13</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #070806;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0c09;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #f2f1e6;
+      }
+
+      /* 야간 스튜디오 바탕: 짙은 먹색 + 라임·앰버 빛 번짐 + 미세 스캔라인 */
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(780px 700px at 88% -6%, rgba(211, 255, 62, 0.16), transparent 70%),
+          radial-gradient(720px 640px at -8% 104%, rgba(255, 122, 61, 0.13), transparent 72%),
+          linear-gradient(180deg, #101208 0%, #0b0c09 52%, #080907 100%);
+      }
+
+      .scan {
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          0deg,
+          rgba(244, 243, 234, 0.035) 0px,
+          rgba(244, 243, 234, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+        opacity: 0.8;
+      }
+
+      /* 왼쪽 세로 레일: 영상이 흐르는 축 */
+      .rail {
+        position: absolute;
+        left: 84px;
+        top: 236px;
+        bottom: 268px;
+        width: 2px;
+        background: rgba(244, 243, 234, 0.14);
+      }
+
+      .rail-ticks {
+        position: absolute;
+        left: 78px;
+        top: 236px;
+        bottom: 268px;
+        width: 14px;
+        background-image: repeating-linear-gradient(
+          180deg,
+          rgba(211, 255, 62, 0.65) 0px,
+          rgba(211, 255, 62, 0.65) 2px,
+          transparent 2px,
+          transparent 52px
+        );
+      }
+
+      .rail-cap {
+        position: absolute;
+        left: 76px;
+        top: 222px;
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #d3ff3e;
+      }
+
+      .masthead {
+        position: absolute;
+        left: 132px;
+        top: 132px;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #9aa189;
+      }
+
+      .issue {
+        position: absolute;
+        right: 96px;
+        top: 132px;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #d3ff3e;
+      }
+
+      .hairline {
+        position: absolute;
+        left: 132px;
+        right: 96px;
+        top: 194px;
+        height: 1px;
+        background: rgba(244, 243, 234, 0.16);
+      }
+
+      .progress {
+        position: absolute;
+        left: 132px;
+        bottom: 226px;
+        width: 852px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(244, 243, 234, 0.13);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: #d3ff3e;
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      /* 자유 텍스트 장면(훅·행동·결론)의 본문 영역 */
+      .stage {
+        position: absolute;
+        left: 132px;
+        top: 300px;
+        width: 852px;
+        height: 1010px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* 사례 카드 */
+      .card {
+        position: absolute;
+        left: 132px;
+        top: 320px;
+        width: 852px;
+        padding: 56px 56px 58px 56px;
+        box-sizing: border-box;
+        background: linear-gradient(160deg, rgba(28, 31, 20, 0.94), rgba(16, 18, 12, 0.96));
+        border: 1px solid rgba(244, 243, 234, 0.14);
+        border-radius: 30px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 46px;
+        bottom: 46px;
+        width: 8px;
+        border-radius: 0 6px 6px 0;
+        background: #d3ff3e;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 30px 0;
+      }
+
+      .chip {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #0b0c09;
+        background: #d3ff3e;
+        border-radius: 999px;
+        padding: 8px 20px;
+      }
+
+      .chip.ghost {
+        color: #9aa189;
+        background: transparent;
+        border: 1px solid rgba(244, 243, 234, 0.22);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .label {
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #d3ff3e;
+        margin: 0 0 26px 0;
+      }
+
+      .title {
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0;
+        color: #f4f3ea;
+        word-break: keep-all;
+      }
+
+      .rule {
+        width: 76px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(211, 255, 62, 0.9);
+        margin: 40px 0 24px 0;
+      }
+
+      .stat {
+        font-size: 126px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        color: #d3ff3e;
+        margin: 0;
+      }
+
+      .stat-note {
+        font-size: 36px;
+        font-weight: 700;
+        color: #cfd3c2;
+        margin: 18px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .sub {
+        font-size: 33px;
+        font-weight: 700;
+        line-height: 1.62;
+        color: #a5ac97;
+        margin: 34px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .hook {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.035em;
+        margin: 0;
+        color: #f4f3ea;
+        word-break: keep-all;
+      }
+
+      .closing {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.22;
+        letter-spacing: -0.03em;
+        margin: 0;
+        color: #f4f3ea;
+        word-break: keep-all;
+      }
+
+      .lime {
+        color: #d3ff3e;
+      }
+
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        margin: 0 0 26px 0;
+      }
+
+      .step-no {
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 26px;
+        background: rgba(211, 255, 62, 0.14);
+        border: 1px solid rgba(211, 255, 62, 0.5);
+        color: #d3ff3e;
+        font-size: 28px;
+        font-weight: 900;
+        line-height: 50px;
+        text-align: center;
+      }
+
+      .step-text {
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #d6d9cb;
+        word-break: keep-all;
+      }
+
+      .insight {
+        margin: 32px 0 0 0;
+        padding: 24px 0 0 0;
+        border-top: 1px dashed rgba(244, 243, 234, 0.22);
+        font-size: 29px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #c8ccb9;
+        word-break: keep-all;
+      }
+
+      .insight b {
+        color: #d3ff3e;
+        margin-right: 10px;
+      }
+
+      .source {
+        position: absolute;
+        left: 132px;
+        top: 1322px;
+        width: 820px;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.66;
+        color: #7f8674;
+      }
+
+      .footnote {
+        position: absolute;
+        left: 132px;
+        bottom: 158px;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #6f7666;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="scan"></div>
+      <div class="rail"></div>
+      <div class="rail-ticks"></div>
+      <div class="rail-cap"></div>
+      <p class="masthead">AI 자동화 부업 · 2026.12.13</p>
+      <p class="issue">No.11</p>
+      <div class="hairline"></div>
+
+      <!-- S1 · 훅 (0 - 3.6) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">결제 기록으로 확인한 12월 13일</p>
+          <h1 class="hook el2">개발자가<br />아닌 세 사람이<br /><span class="lime">한 달 5,542만 원</span></h1>
+          <p class="sub el3">코드는 AI가 썼습니다.<br />세 사람이 가진 건 자기 분야의 경험과 명단뿐입니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · Voicy (3.6 - 9.4) -->
+      <div class="clip scene" id="s2" data-start="3.6" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="card-top el1">
+            <span class="chip">사례 01 · 받아쓰기 앱</span>
+            <span class="chip ghost">아랍에미리트</span>
+          </div>
+          <h2 class="title el2">아버지를 위해<br />만든 앱</h2>
+          <div class="rule el3"></div>
+          <p class="stat el3" data-var-text="caseOneStat">$21,692</p>
+          <p class="stat-note el4" data-var-text="caseOneStatNote">최근 30일 결제 · 약 2,862만 원</p>
+          <p class="sub el5">직장 다니며 만든 사이드 프로젝트<br />MRR $12,762 · 구독 1,581명 · 누적 $229,734<br />Stripe API 검증 · 12/12 16:56 갱신</p>
+          <p class="insight el5"><b>→</b>기술에 익숙한 사람이 아니라, 타이핑이 불편한 사람이 고객이었습니다.</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · Stateshift (9.4 - 15.2) -->
+      <div class="clip scene" id="s3" data-start="9.4" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="card-top el1">
+            <span class="chip">사례 02 · 불안 완화 앱</span>
+            <span class="chip ghost">미국</span>
+          </div>
+          <h2 class="title el2">코드를 몰라도<br />앱을 다시 지었다</h2>
+          <div class="rule el3"></div>
+          <p class="stat el3" data-var-text="caseTwoStat">$16,526</p>
+          <p class="stat-note el4" data-var-text="caseTwoStatNote">최근 30일 결제 · 약 2,181만 원</p>
+          <p class="sub el5">Claude Code로 2주 만에 전면 재구축<br />MRR $8,453 · 구독 1,185명 · 누적 $133,989<br />월 $200 구독이 개발 스택의 95%</p>
+          <p class="insight el5"><b>→</b>앱을 다시 만든 사람은 개발자가 아니라 호흡 코치였습니다.</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · FootballGPT (15.2 - 21.0) -->
+      <div class="clip scene" id="s4" data-start="15.2" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="card-top el1">
+            <span class="chip">사례 03 · 축구 코칭 앱</span>
+            <span class="chip ghost">영국</span>
+          </div>
+          <h2 class="title el2">축구 코치가<br />주 10시간에</h2>
+          <div class="rule el3"></div>
+          <p class="stat el3" data-var-text="caseThreeStat">$3,781</p>
+          <p class="stat-note el4" data-var-text="caseThreeStatNote">최근 30일 결제 · 약 499만 원</p>
+          <p class="sub el5">1인 운영 · 운영비 월 $95 · 구독 462명<br />MRR $4,244 · 누적 $38,417<br />Stripe API 검증 · 12/12 20:32 갱신</p>
+          <p class="insight el5"><b>→</b>15년 코치 경력이 그대로 제품의 재료가 됐습니다.</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (21.0 - 26.0) -->
+      <div class="clip scene" id="s5" data-start="21.0" data-duration="5.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">내 아이디어 말고<br />내가 아는 사람의<br />불편을 팔아라</h2>
+          <div class="rule el3"></div>
+          <div class="step el3">
+            <span class="step-no">1</span>
+            <span class="step-text">매일 들여다보는 분야 하나를 고른다</span>
+          </div>
+          <div class="step el4">
+            <span class="step-no">2</span>
+            <span class="step-text">그 사람들이 쓰는 문서와 용어를 AI에게 먹인다</span>
+          </div>
+          <div class="step el5">
+            <span class="step-no">3</span>
+            <span class="step-text">무료로 10명에게 쓰게 하고, 한 명이 결제하면 가격을 올린다</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (26.0 - 30.0) -->
+      <div class="clip scene" id="s6" data-start="26.0" data-duration="4.0" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">코딩은 대신 해 줍니다<br /><span class="lime">아는 사람이 있는지</span>가<br />돈이 됩니다</h2>
+          <p class="sub el3">세 사람 모두 개발자가 아니었고,<br />세 사람 모두 이미 그 분야 사람이었습니다.</p>
+        </div>
+        <p class="source el4">출처 · TrustMRR 12/12 갱신 (Stripe·RevenueCat API 검증)<br />보이시 16:56 · 스테이트시프트 17:20 · 풋볼GPT 20:32<br />인터뷰 · Starter Story 10/14·12/02, ProofOfIncome 12/08<br />매출≠이익 · 원화 1,319.60원/$ (한국수출입은행 12/11 고시)</p>
+      </div>
+
+      <p class="footnote">AI 자동화 부업 리포트 · 2026-12-13</p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      // 장면별 등장/퇴장. 각 장면은 자기 시간 안에서만 움직인다.
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 48 },
+            { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+            start + 0.1 + i * 0.15,
+          );
+        });
+
+        // 카드는 살짝 떠오르며 자리를 잡는다.
+        const card = scene.querySelector(".card");
+        if (card) {
+          tl.fromTo(
+            card,
+            { opacity: 0, y: 64, scale: 0.985 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power2.out" },
+            start + 0.04,
+          );
+        }
+
+        // 큰 숫자는 조금 커지며 자리를 잡는다.
+        const stat = scene.querySelector(".stat");
+        if (stat) {
+          tl.fromTo(
+            stat,
+            { scale: 0.93, transformOrigin: "left center" },
+            { scale: 1, duration: 0.62, ease: "power2.out" },
+            start + 0.55,
+          );
+        }
+
+        if (!isLast) {
+          tl.to(
+            scene.querySelectorAll(".card, .el1, .el2, .el3, .el4, .el5"),
+            { opacity: 0, y: -28, duration: 0.42, ease: "power2.in", stagger: 0.03 },
+            end - 0.62,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
