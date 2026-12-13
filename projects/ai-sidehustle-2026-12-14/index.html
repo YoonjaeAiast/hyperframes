@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"caseOneStat","type":"string","label":"사례1 월 매출","default":"$12,312"},
+    {"id":"caseOneStatNote","type":"string","label":"사례1 환산","default":"월 매출 · 약 1,625만 원"},
+    {"id":"caseTwoStat","type":"string","label":"사례2 MRR","default":"$40,075"},
+    {"id":"caseTwoStatNote","type":"string","label":"사례2 환산","default":"MRR · 약 5,288만 원"},
+    {"id":"caseThreeStat","type":"string","label":"사례3 AI 인건비","default":"$1,700"},
+    {"id":"caseThreeStatNote","type":"string","label":"사례3 환산","default":"하루 AI 인건비 · 약 224만 원"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>사람을 안 뽑고 AI를 뽑은 세 팀 · 2026-12-14</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 700;
+        src: url("assets/fonts/NotoSansKR-700.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Noto Sans KR";
+        font-style: normal;
+        font-weight: 900;
+        src: url("assets/fonts/NotoSansKR-900.ttf") format("truetype");
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #04110f;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #071b18;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #f4efe1;
+      }
+
+      /* 장부 바탕: 짙은 청록 + 민트 광원 + 얇은 계정 줄 */
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(860px 760px at 96% 2%, rgba(143, 240, 201, 0.18), transparent 68%),
+          radial-gradient(700px 620px at -10% 96%, rgba(232, 195, 127, 0.12), transparent 70%),
+          linear-gradient(185deg, #0a221e 0%, #071b18 55%, #05130f 100%);
+      }
+
+      .ledger-lines {
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          180deg,
+          rgba(148, 216, 194, 0.07) 0px,
+          rgba(148, 216, 194, 0.07) 1px,
+          transparent 1px,
+          transparent 96px
+        );
+      }
+
+      /* 우상단 모서리 접힘 표시 */
+      .corner {
+        position: absolute;
+        right: 96px;
+        top: 96px;
+        width: 96px;
+        height: 96px;
+        background:
+          linear-gradient(225deg, rgba(143, 240, 201, 0.5) 0 2px, transparent 2px),
+          linear-gradient(225deg, transparent 46%, rgba(143, 240, 201, 0.09) 46% 54%, transparent 54%);
+        opacity: 0.9;
+      }
+
+      .masthead {
+        position: absolute;
+        left: 132px;
+        top: 132px;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        color: #8fb3a8;
+      }
+
+      .issue {
+        position: absolute;
+        right: 96px;
+        top: 132px;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        color: #8ff0c9;
+      }
+
+      .hairline {
+        position: absolute;
+        left: 132px;
+        right: 96px;
+        top: 194px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(143, 240, 201, 0.55),
+          rgba(143, 240, 201, 0.08) 70%,
+          transparent
+        );
+      }
+
+      .progress {
+        position: absolute;
+        left: 132px;
+        bottom: 226px;
+        width: 852px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(244, 239, 225, 0.12);
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #8ff0c9, #e8c37f);
+        transform-origin: left center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .stage {
+        position: absolute;
+        left: 132px;
+        top: 300px;
+        width: 852px;
+        height: 1010px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* 사례 카드 · 전표 모양 */
+      .card {
+        position: absolute;
+        left: 132px;
+        top: 344px;
+        width: 852px;
+        padding: 50px 52px 52px 52px;
+        box-sizing: border-box;
+        background: linear-gradient(168deg, rgba(15, 48, 42, 0.95), rgba(8, 26, 22, 0.97));
+        border: 1px solid rgba(143, 240, 201, 0.2);
+        border-radius: 26px;
+        box-shadow: 0 28px 74px rgba(0, 0, 0, 0.46);
+      }
+
+      /* 카드 상단 천공선 */
+      .perf {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        top: 16px;
+        height: 2px;
+        background-image: repeating-linear-gradient(
+          90deg,
+          rgba(143, 240, 201, 0.42) 0px,
+          rgba(143, 240, 201, 0.42) 12px,
+          transparent 12px,
+          transparent 24px
+        );
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 26px 0;
+      }
+
+      .chip {
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #05201a;
+        background: #8ff0c9;
+        border-radius: 8px;
+        padding: 8px 18px;
+      }
+
+      .chip.ghost {
+        color: #8fb3a8;
+        background: transparent;
+        border: 1px solid rgba(143, 240, 201, 0.28);
+        letter-spacing: 0.08em;
+      }
+
+      .label {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #8ff0c9;
+        margin: 0 0 26px 0;
+      }
+
+      .label::before {
+        content: "§";
+        margin-right: 14px;
+        color: #e8c37f;
+      }
+
+      .title {
+        font-size: 66px;
+        font-weight: 900;
+        line-height: 1.22;
+        letter-spacing: -0.025em;
+        margin: 0;
+        color: #f4efe1;
+        word-break: keep-all;
+      }
+
+      .rule {
+        width: 100%;
+        height: 1px;
+        background: rgba(143, 240, 201, 0.22);
+        margin: 34px 0 22px 0;
+      }
+
+      .stat {
+        font-size: 118px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-variant-numeric: tabular-nums;
+        color: #8ff0c9;
+        margin: 0;
+      }
+
+      .stat-note {
+        font-size: 34px;
+        font-weight: 700;
+        color: #d8d2bf;
+        margin: 16px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .rows {
+        margin: 30px 0 0 0;
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 13px 0 13px 0;
+        border-bottom: 1px dashed rgba(143, 240, 201, 0.22);
+      }
+
+      .row:last-child {
+        border-bottom: none;
+      }
+
+      .row-key {
+        font-size: 29px;
+        font-weight: 700;
+        color: #93b3a8;
+        white-space: nowrap;
+      }
+
+      .row-val {
+        font-size: 31px;
+        font-weight: 900;
+        color: #f4efe1;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        word-break: keep-all;
+      }
+
+      .row-val.mint {
+        color: #8ff0c9;
+      }
+
+      .insight {
+        margin: 22px 0 0 0;
+        padding: 22px 0 0 0;
+        border-top: 1px solid rgba(232, 195, 127, 0.3);
+        font-size: 29px;
+        font-weight: 700;
+        line-height: 1.52;
+        color: #e6ddc8;
+        word-break: keep-all;
+      }
+
+      .insight b {
+        color: #e8c37f;
+        margin-right: 10px;
+      }
+
+      .sub {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.62;
+        color: #a9c4b9;
+        margin: 32px 0 0 0;
+        word-break: keep-all;
+      }
+
+      .hook {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.035em;
+        margin: 0;
+        color: #f4efe1;
+        word-break: keep-all;
+      }
+
+      .closing {
+        font-size: 74px;
+        font-weight: 900;
+        line-height: 1.24;
+        letter-spacing: -0.03em;
+        margin: 0;
+        color: #f4efe1;
+        word-break: keep-all;
+      }
+
+      .mint {
+        color: #8ff0c9;
+      }
+
+      .gold {
+        color: #e8c37f;
+      }
+
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        margin: 0 0 26px 0;
+      }
+
+      .step-no {
+        flex: 0 0 auto;
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: rgba(143, 240, 201, 0.12);
+        border: 1px solid rgba(143, 240, 201, 0.55);
+        color: #8ff0c9;
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 48px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step-text {
+        font-size: 33px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #d9d3c2;
+        word-break: keep-all;
+      }
+
+      .source {
+        position: absolute;
+        left: 132px;
+        top: 1318px;
+        width: 830px;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.7;
+        color: #78968b;
+        word-break: keep-all;
+      }
+
+      .source b {
+        color: #9fbdaf;
+        font-weight: 900;
+      }
+
+      .footnote {
+        position: absolute;
+        left: 132px;
+        bottom: 158px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        color: #6c8a80;
+      }
+
+      .footnote span {
+        color: #8ff0c9;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backdrop"></div>
+      <div class="ledger-lines"></div>
+      <div class="corner"></div>
+      <p class="masthead">AI 자동화 부업 · 2026.12.14</p>
+      <p class="issue">No.12</p>
+      <div class="hairline"></div>
+
+      <!-- S1 · 훅 (0 - 3.4) -->
+      <div class="clip scene" id="s1" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 세 팀의 공통점</p>
+          <h1 class="hook el2">사람을 안 뽑고<br /><span class="mint">AI에게 월급</span>을<br />줬습니다</h1>
+          <p class="sub el3">직원 수는 그대로인데<br />매출은 커진 세 팀의 장부를 열어 봤습니다.</p>
+        </div>
+      </div>
+
+      <!-- S2 · 사례 1 · LazyBooks (3.4 - 9.0) -->
+      <div class="clip scene" id="s2" data-start="3.4" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="perf"></div>
+          <div class="card-top el1">
+            <span class="chip">사례 01 · 가계부 앱</span>
+            <span class="chip ghost">미국 텍사스</span>
+          </div>
+          <h2 class="title el2">창업자 셋,<br />직원은 0명</h2>
+          <div class="rule el2"></div>
+          <p class="stat el3" data-var-text="caseOneStat">$12,312</p>
+          <p class="stat-note el3" data-var-text="caseOneStatNote">월 매출 · 약 1,625만 원</p>
+          <div class="rows el4">
+            <div class="row">
+              <span class="row-key">출시</span>
+              <span class="row-val">2026-11-09</span>
+            </div>
+            <div class="row">
+              <span class="row-key">4주 만에 유료 사용자</span>
+              <span class="row-val mint">648명</span>
+            </div>
+            <div class="row">
+              <span class="row-key">요금</span>
+              <span class="row-val">월 $19 · 3개 사업장</span>
+            </div>
+          </div>
+          <p class="insight el5"><b>→</b>사장이 밤마다 손으로 하던 분류를 AI가 대신하고, 사장은 확인만 누릅니다.</p>
+        </div>
+      </div>
+
+      <!-- S3 · 사례 2 · Virlo (9.0 - 14.6) -->
+      <div class="clip scene" id="s3" data-start="9.0" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="perf"></div>
+          <div class="card-top el1">
+            <span class="chip">사례 02 · 숏폼 탐지</span>
+            <span class="chip ghost">미국</span>
+          </div>
+          <h2 class="title el2">혼자서<br />에이전트로 재편</h2>
+          <div class="rule el2"></div>
+          <p class="stat el3" data-var-text="caseTwoStat">$40,075</p>
+          <p class="stat-note el3" data-var-text="caseTwoStatNote">MRR · 약 5,288만 원</p>
+          <div class="rows el4">
+            <div class="row">
+              <span class="row-key">18개월 전 MRR</span>
+              <span class="row-val">$20,000</span>
+            </div>
+            <div class="row">
+              <span class="row-key">12월 매출 (12일까지)</span>
+              <span class="row-val">$27,781</span>
+            </div>
+            <div class="row">
+              <span class="row-key">Stripe 검증 최근 30일</span>
+              <span class="row-val mint">$63,200</span>
+            </div>
+          </div>
+          <p class="insight el5"><b>→</b>사람이 아침마다 훑던 '뜨는 숏폼'을 에이전트가 매일 찾아 보냅니다.</p>
+        </div>
+      </div>
+
+      <!-- S4 · 사례 3 · heyyyy (14.6 - 20.2) -->
+      <div class="clip scene" id="s4" data-start="14.6" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
+        <div class="card">
+          <div class="perf"></div>
+          <div class="card-top el1">
+            <span class="chip">사례 03 · 인터랙티브 소설</span>
+            <span class="chip ghost">캐나다</span>
+          </div>
+          <h2 class="title el2">직원 셋 +<br />에이전트 부서</h2>
+          <div class="rule el2"></div>
+          <p class="stat el3" data-var-text="caseThreeStat">$1,700</p>
+          <p class="stat-note el3" data-var-text="caseThreeStatNote">하루 AI 인건비 · 약 224만 원</p>
+          <div class="rows el4">
+            <div class="row">
+              <span class="row-key">대체 규모</span>
+              <span class="row-val">약 60명분 · 1인 하루 $28</span>
+            </div>
+            <div class="row">
+              <span class="row-key">연 환산 런레이트</span>
+              <span class="row-val">$80M · 월 $6.7M</span>
+            </div>
+            <div class="row">
+              <span class="row-key">원화 환산</span>
+              <span class="row-val mint">연 1,055억 · 월 88억</span>
+            </div>
+          </div>
+          <p class="insight el5"><b>→</b>채용 공고 대신 슬랙 채널을 팝니다. 부서마다 기억이 따로 있습니다.</p>
+        </div>
+      </div>
+
+      <!-- S5 · 오늘 바로 할 것 (20.2 - 25.6) -->
+      <div class="clip scene" id="s5" data-start="20.2" data-duration="5.4" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘 바로 할 것</p>
+          <h2 class="title el2">매일 내가<br />손으로 하던 일을<br />에이전트에게</h2>
+          <div class="rule el2"></div>
+          <div class="step el3">
+            <span class="step-no">1</span>
+            <span class="step-text">매일 같은 시간에 반복하는 일 하나를 적는다</span>
+          </div>
+          <div class="step el4">
+            <span class="step-no">2</span>
+            <span class="step-text">그 일을 AI에게 맡기고 결과를 받는 채널을 만든다</span>
+          </div>
+          <div class="step el5">
+            <span class="step-no">3</span>
+            <span class="step-text">한 달 뒤, 그 결과물을 정기 결제로 판다</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- S6 · 마무리 (25.6 - 30) -->
+      <div class="clip scene" id="s6" data-start="25.6" data-duration="4.4" data-track-index="1" data-track-kind="graphics">
+        <div class="stage">
+          <p class="label el1">오늘의 결론</p>
+          <h2 class="closing el2">뽑을 사람을<br />세던 자리에<br /><span class="mint">에이전트를 넣으세요</span></h2>
+          <p class="sub el3">세 팀 모두 개발팀이 커진 게 아니라<br />AI가 맡은 일이 커졌습니다.</p>
+        </div>
+        <p class="source el4">
+          <b>출처</b> · Indie Hackers 12/11 heyyyy · 12/12 Virlo<br />
+          <b>출처</b> · Starter Story 12/08 LazyBooks<br />
+          <b>단서</b> · 셋 다 매출(이익 아님) · heyyyy $80M은 연 환산 런레이트<br />
+          <b>단서</b> · heyyyy는 투자 $11.3M 유치 · 12월 숫자는 전망치<br />
+          <b>환율</b> · 1,319.60원/$ (한국수출입은행 2026-12-11 고시)
+        </p>
+      </div>
+
+      <p class="footnote">AI 자동화 부업 리포트 · 2026-12-14 · <span>매출 ≠ 이익</span></p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      // 진행 바: 영상 전체 길이만큼 채워진다.
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30, ease: "none" }, 0);
+
+      const scenes = root.querySelectorAll(".scene");
+      scenes.forEach((scene, index) => {
+        const start = parseFloat(scene.dataset.start);
+        const duration = parseFloat(scene.dataset.duration);
+        const end = start + duration;
+        const isLast = index === scenes.length - 1;
+
+        // 장면 요소는 아래에서 떠오르며 등장한다.
+        const items = scene.querySelectorAll(".el1, .el2, .el3, .el4, .el5");
+        items.forEach((item, i) => {
+          tl.fromTo(
+            item,
+            { opacity: 0, y: 44 },
+            { opacity: 1, y: 0, duration: 0.58, ease: "power3.out" },
+            start + 0.1 + i * 0.14,
+          );
+        });
+
+        // 계정 줄은 왼쪽에서 그어진다.
+        const rows = scene.querySelectorAll(".row");
+        rows.forEach((row, i) => {
+          tl.fromTo(
+            row,
+            { opacity: 0, scaleX: 0.72, transformOrigin: "left center" },
+            { opacity: 1, scaleX: 1, duration: 0.44, ease: "power2.out" },
+            start + 1.05 + i * 0.12,
+          );
+        });
+
+        // 카드는 살짝 기울며 자리를 잡는다.
+        const card = scene.querySelector(".card");
+        if (card) {
+          tl.fromTo(
+            card,
+            { opacity: 0, y: 58, rotate: -0.6 },
+            { opacity: 1, y: 0, rotate: 0, duration: 0.7, ease: "power2.out" },
+            start + 0.04,
+          );
+          tl.fromTo(
+            scene.querySelector(".perf"),
+            { scaleX: 0, transformOrigin: "left center" },
+            { scaleX: 1, duration: 0.5, ease: "power2.inOut" },
+            start + 0.3,
+          );
+        }
+
+        // 큰 숫자는 조금 커지며 자리를 잡는다.
+        const stat = scene.querySelector(".stat");
+        if (stat) {
+          tl.fromTo(
+            stat,
+            { scale: 0.94, transformOrigin: "left center" },
+            { scale: 1, duration: 0.6, ease: "power2.out" },
+            start + 0.62,
+          );
+        }
+
+        // 훅과 결론의 강조어는 밑줄이 그어진다.
+        const accent = scene.querySelector(".hook .mint, .closing .mint");
+        if (accent) {
+          tl.fromTo(
+            accent,
+            { color: "#f4efe1" },
+            { color: "#8ff0c9", duration: 0.5, ease: "none" },
+            start + 1.1,
+          );
+        }
+
+        if (!isLast) {
+          tl.to(
+            scene.querySelectorAll(".card, .el1, .el2, .el3, .el4, .el5, .row"),
+            { opacity: 0, y: -26, duration: 0.4, ease: "power2.in", stagger: 0.025 },
+            end - 0.58,
+          );
+        }
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
