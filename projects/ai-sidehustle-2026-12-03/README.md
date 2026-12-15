@@ -38,3 +38,8 @@ npx hyperframes check --json
 ```
 
 폰트: Noto Sans KR(700/900)를 `assets/fonts/`에 포함했습니다. 숫자는 번들 폰트 Archivo Black을 씁니다.
+
+## 영상 파일
+
+`ai-sidehustle-2026-12-03.mp4` — 1080×1920 · 30초 · 30fps · H.264(crf18)/AAC 192k 스테레오 · 배경음악 포함 · 2.7MB
+(같은 폴더에 함께 들어 있습니다)
